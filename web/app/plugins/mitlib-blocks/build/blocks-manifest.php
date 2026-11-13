@@ -1,6 +1,32 @@
 <?php
 // This file is generated. Do not modify it manually.
 return array(
+	'content-grid' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'mitlib/content-grid',
+		'version' => '0.1.0',
+		'title' => 'Content Grid',
+		'category' => 'mitlib',
+		'icon' => 'grid-view',
+		'description' => 'A grid of content items.',
+		'allowedBlocks' => array(
+			'mitlib/grid-item'
+		),
+		'attributes' => array(
+			'columns' => array(
+				'type' => 'number',
+				'default' => 3
+			)
+		),
+		'supports' => array(
+			'html' => false
+		),
+		'textdomain' => 'mitlib-blocks',
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css',
+		'render' => 'file:./render.php'
+	),
 	'featured-and-events-section' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
@@ -170,6 +196,52 @@ return array(
 		'textdomain' => 'mitlib-blocks',
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
+		'render' => 'file:./render.php'
+	),
+	'grid-item' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'mitlib/grid-item',
+		'version' => '0.1.0',
+		'title' => 'Grid Item',
+		'category' => 'mitlib',
+		'icon' => 'block-default',
+		'description' => 'An item in a Content Grid.',
+		'parent' => array(
+			'mitlib/content-grid'
+		),
+		'attributes' => array(
+			'title' => array(
+				'type' => 'string',
+				'default' => 'Grid item'
+			),
+			'description' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'linkUrl' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'imageId' => array(
+				'type' => 'number',
+				'default' => 0
+			),
+			'imageUrl' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'imageAlt' => array(
+				'type' => 'string',
+				'default' => ''
+			)
+		),
+		'supports' => array(
+			'html' => false
+		),
+		'textdomain' => 'mitlib-blocks',
+		'editorScript' => 'file:./index.js',
+		'style' => 'fontawesome',
 		'render' => 'file:./render.php'
 	),
 	'hours-section' => array(

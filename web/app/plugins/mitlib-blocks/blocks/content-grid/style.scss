@@ -1,0 +1,63 @@
+.wp-block-mitlib-content-grid {
+	display: grid;
+	gap: 1rem;
+	grid-template-columns: repeat(1, minmax(0, 1fr));
+
+	@media (min-width: 600px) {
+
+		@for $columns from 2 through 4 {
+			&.has-#{$columns}-columns {
+				grid-template-columns: repeat($columns, minmax(0, 1fr));
+			}
+		}
+	}
+}
+
+.wp-block-mitlib-grid-item {
+	position: relative;
+	background-color: #f5f5f5;
+
+	.grid-item-content {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 16px 24px;
+	}
+
+	.grid-item-text {
+		min-width: 0;
+	}
+
+	.grid-item-link::after {
+		position: absolute;
+		inset: 0;
+		content: "";
+	}
+
+	.grid-item-link:focus-visible::after {
+		outline: 2px solid currentcolor;
+		outline-offset: 2px;
+	}
+
+	img {
+		max-width: 100%;
+		height: auto;
+	}
+
+	a * {
+		text-decoration: underline;
+		text-decoration-color: #00f;
+	}
+
+	h3 {
+		margin-top: 0;
+		margin-bottom: 0;
+	}
+
+	p {
+		color: #4d4d4d;
+		margin-bottom: 0;
+	}
+}
+

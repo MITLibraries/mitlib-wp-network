@@ -1,0 +1,107 @@
+import {
+	InspectorControls,
+	MediaUpload,
+	MediaUploadCheck,
+	useBlockProps,
+} from '@wordpress/block-editor';
+import {
+	Button,
+	PanelBody,
+	TextareaControl,
+	TextControl,
+} from '@wordpress/components';
+import { __ } from '@wordpress/i18n';
+
+export default function Edit( { attributes, setAttributes } ) {
+	const { title, description, linkUrl, imageId, imageUrl, imageAlt } =
+		attributes;
+
+	return (
+		<>
+			<InspectorControls>
+				<PanelBody title={ __( 'Grid item', 'mitlib-blocks' ) }>
+					<TextControl
+						label={ __( 'Title (required)', 'mitlib-blocks' ) }
+						value={ title }
+						onChange={ ( value ) =>
+							setAttributes( { title: value } )
+						}
+						onBlur={ () => {
+							if ( ! title.trim() ) {
+								setAttributes( { title: 'Grid item' } );
+							}
+						} }
+					/>
+					<TextareaControl
+						label={ __( 'Description', 'mitlib-blocks' ) }
+						value={ description }
+						onChange={ ( value ) =>
+							setAttributes( { description: value } )
+						}
+					/>
+					<TextControl
+						label={ __( 'Link URL', 'mitlib-blocks' ) }
+						type="url"
+						value={ linkUrl }
+						onChange={ ( value ) =>
+							setAttributes( { linkUrl: value } )
+						}
+					/>
+					<MediaUploadCheck>
+						<MediaUpload
+							allowedTypes={ [ 'image' ] }
+							value={ imageId }
+							onSelect={ ( media ) =>
+								setAttributes( {
+									imageId: media.id,
+									imageUrl: media.url,
+									imageAlt: media.alt || '',
+								} )
+							}
+							render={ ( { open } ) => (
+								<Button variant="secondary" onClick={ open }>
+									{ imageUrl
+										? __( 'Replace image', 'mitlib-blocks' )
+										: __(
+												'Select image',
+												'mitlib-blocks'
+											) }
+								</Button>
+							) }
+						/>
+						{ imageUrl && (
+							<Button
+								variant="link"
+								isDestructive
+								onClick={ () =>
+									setAttributes( {
+										imageId: 0,
+										imageUrl: '',
+										imageAlt: '',
+									} )
+								}
+							>
+								{ __( 'Remove image', 'mitlib-blocks' ) }
+							</Button>
+						) }
+					</MediaUploadCheck>
+				</PanelBody>
+			</InspectorControls>
+			<div { ...useBlockProps() }>
+				{ imageUrl && <img src={ imageUrl } alt={ imageAlt } /> }
+				<div className="grid-item-content">
+					<div className="grid-item-text">
+						<h3>{ title }</h3>
+						{ description && <p>{ description }</p> }
+					</div>
+					{ linkUrl && (
+						<i
+							className="fa-solid fa-circle-arrow-right"
+							aria-hidden="true"
+						/>
+					) }
+				</div>
+			</div>
+		</>
+	);
+}
