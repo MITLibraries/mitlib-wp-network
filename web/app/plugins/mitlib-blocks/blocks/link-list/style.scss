@@ -6,17 +6,32 @@
 	padding: 0;
 
 	.wp-block-mitlib-link-item {
+        border-bottom: 1px solid #e6e6e6;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: 1rem;
+        margin: 0;
 	}
 
 	.link-item-text {
 		min-width: 0;
 
+        a {
+            font-size: 18px;
+            font-weight: 500;
+            text-decoration: underline;
+            text-decoration-color: #00f !important;
+            transition: all .25s ease-in-out 0s;   
+            
+            &:hover {
+                color: #00f;
+            }
+        }
+
 		p {
-			margin-bottom: 0;
+            color: #4d4d4d;
+			margin-bottom: 0 !important;
 		}
 	}
 

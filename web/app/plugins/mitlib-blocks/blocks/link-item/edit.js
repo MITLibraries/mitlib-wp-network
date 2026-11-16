@@ -48,7 +48,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					{ description && <p>{ description }</p> }
 				</div>
 				<i
-					className="link-item-arrow fa-solid fa-arrow-right"
+					className="link-item-arrow fa-regular fa-arrow-right"
 					aria-hidden="true"
 				/>
 			</div>

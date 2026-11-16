@@ -29,7 +29,7 @@ $image_alt   = $attributes['imageAlt'] ?? '';
 			<?php endif; ?>
 		</div>
 		<?php if ( '' !== $link_url ) : ?>
-			<i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+			<i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
 		<?php endif; ?>
 	</div>
 </div>

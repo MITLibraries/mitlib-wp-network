@@ -19,6 +19,6 @@
 	},
 	"textdomain": "mitlib-blocks",
 	"editorScript": "file:./index.js",
-	"style": "file:./style-index.css",
+	"style": [ "file:./style-index.css", "fontawesome" ],
 	"render": "file:./render.php"
 }

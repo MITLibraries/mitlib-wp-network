@@ -43,6 +43,7 @@
 	}
 
 	h3 {
+		font-size: 18px;
 		margin-top: 0;
 		margin-bottom: 0;		
 	}
@@ -53,16 +54,12 @@
 	}
 
 	i {
-		color: #fff;
+		color: #666;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		font-size: 12px;
+		font-size: 16px;
 		flex-shrink: 0;
-		width: 24px;
-		height: 24px;
-		background-color: #666;
-		border-radius: 100%;
 		line-height: 1em;
 	}
 
@@ -81,16 +78,6 @@
 
 	a:hover {
 		text-decoration: underline;
-
-		&::after{
-			outline: 2px solid #666;
-			outline-offset: 2px;
-		}
-	}
-
-	&:has(.grid-item-link:hover) i,
-	&:has(.grid-item-link:focus-visible) i {
-		background-color: #333;
 	}
 
 	a:focus-visible::after {

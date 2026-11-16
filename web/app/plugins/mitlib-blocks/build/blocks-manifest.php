@@ -24,7 +24,10 @@ return array(
 		),
 		'textdomain' => 'mitlib-blocks',
 		'editorScript' => 'file:./index.js',
-		'style' => 'file:./style-index.css',
+		'style' => array(
+			'file:./style-index.css',
+			'fontawesome'
+		),
 		'render' => 'file:./render.php'
 	),
 	'featured-and-events-section' => array(
@@ -308,6 +311,7 @@ return array(
 		),
 		'textdomain' => 'mitlib-blocks',
 		'editorScript' => 'file:./index.js',
+		'style' => 'fontawesome',
 		'render' => 'file:./render.php'
 	),
 	'link-list' => array(
@@ -327,7 +331,10 @@ return array(
 		),
 		'textdomain' => 'mitlib-blocks',
 		'editorScript' => 'file:./index.js',
-		'style' => 'file:./style-index.css',
+		'style' => array(
+			'file:./style-index.css',
+			'fontawesome'
+		),
 		'render' => 'file:./render.php'
 	),
 	'using-item' => array(

@@ -96,7 +96,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					</div>
 					{ linkUrl && (
 						<i
-							className="fa-solid fa-circle-arrow-right"
+							className="fa-regular fa-arrow-right"
 							aria-hidden="true"
 						/>
 					) }
