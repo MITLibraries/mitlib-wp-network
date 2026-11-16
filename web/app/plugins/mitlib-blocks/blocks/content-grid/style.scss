@@ -2,6 +2,7 @@
 	display: grid;
 	gap: 1rem;
 	grid-template-columns: repeat(1, minmax(0, 1fr));
+	margin: 24px inherit 40px;
 
 	@media (min-width: 600px) {
 
@@ -35,29 +36,66 @@
 		content: "";
 	}
 
-	.grid-item-link:focus-visible::after {
-		outline: 2px solid currentcolor;
-		outline-offset: 2px;
-	}
-
 	img {
 		max-width: 100%;
+		width: 100%;
 		height: auto;
-	}
-
-	a * {
-		text-decoration: underline;
-		text-decoration-color: #00f;
 	}
 
 	h3 {
 		margin-top: 0;
-		margin-bottom: 0;
+		margin-bottom: 0;		
 	}
 
-	p {
+	.grid-item-content .grid-item-text p {
 		color: #4d4d4d;
-		margin-bottom: 0;
+		margin-bottom: 0 !important;
+	}
+
+	i {
+		color: #fff;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 12px;
+		flex-shrink: 0;
+		width: 24px;
+		height: 24px;
+		background-color: #666;
+		border-radius: 100%;
+		line-height: 1em;
+	}
+
+	a {
+		text-decoration: underline;
+		text-decoration-color: #00f !important;
+		transition: all .25s ease-in-out 0s;
+		
+		&::after{
+			transition: all .25s ease-in-out 0s;
+			outline: 2px solid transparent;
+			outline-offset: 2px;			
+		}
+
+	}
+
+	a:hover {
+		text-decoration: underline;
+
+		&::after{
+			outline: 2px solid #666;
+			outline-offset: 2px;
+		}
+	}
+
+	&:has(.grid-item-link:hover) i,
+	&:has(.grid-item-link:focus-visible) i {
+		background-color: #333;
+	}
+
+	a:focus-visible::after {
+		outline: 2px solid #00a0cc;
 	}
 }
+
 
