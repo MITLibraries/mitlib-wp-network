@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mitlib/link-item",
+  "version": "0.1.0",
+  "title": "Link Item",
+  "category": "mitlib",
+  "icon": "admin-links",
+  "description": "A link in a Link List.",
+  "parent": [
+    "mitlib/link-list"
+  ],
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": ""
+    },
+    "url": {
+      "type": "string",
+      "default": ""
+    },
+    "description": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false
+  },
+  "textdomain": "mitlib-blocks",
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

@@ -1,0 +1,26 @@
+.wp-block-mitlib-link-list {
+	display: grid;
+	gap: 1rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+
+	.wp-block-mitlib-link-item {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	.link-item-text {
+		min-width: 0;
+
+		p {
+			margin-bottom: 0;
+		}
+	}
+
+	.link-item-arrow {
+		flex-shrink: 0;
+	}
+}
