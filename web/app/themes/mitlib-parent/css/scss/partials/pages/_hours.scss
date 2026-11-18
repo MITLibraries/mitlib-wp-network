@@ -254,7 +254,7 @@ div.libraryAlert {
 	}
 	// Datepicker
 	.gldp-default {
-		@include bp-mobile--only {
+		@media (max-width: 820px) {
 			display: none;
 		}
 		font-family: neue-haas-grotesk-text, Helvetica, sans-serif;
