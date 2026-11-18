@@ -227,6 +227,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
 		// Update both triggers and the panel together, including the animated height target.
 		function setSearchOpen(willOpen) {
+			// Use the previous target during a transition so rapid toggles cancel queued calendar moves.
+			// Once height is auto, measure the rendered panel to account for responsive content changes.
+			const previousHeight = searchSection.classList.contains('is-open')
+				? parseFloat(searchSection.style.height) || searchSection.getBoundingClientRect().height
+				: 0;
 			// Measure visible controls before their Search labels and icons change to Close.
 			if (willOpen) {
 				searchControls.forEach(function (control) {
@@ -250,7 +255,11 @@ document.addEventListener('DOMContentLoaded', function () {
 			searchSection.setAttribute('aria-hidden', String(!willOpen));
 			searchSection.inert = !willOpen;
 			// The inner wrapper supplies the full expanded height without the collapsed clipping.
-			searchSection.style.height = willOpen ? searchContent.scrollHeight + 'px' : '0px';
+			const nextHeight = willOpen ? searchContent.scrollHeight : 0;
+			searchSection.style.height = nextHeight + 'px';
+			// On desktop, move the hours calendar down on opening and up on closing; the helper skips mobile.
+			// An already-closed panel has a zero delta and must not shift the calendar again.
+			moveCalendar(nextHeight - previousHeight);
 			if (labelNode) {
 				labelNode.nodeValue = willOpen ? 'Close' : originalLabel;
 			}
@@ -347,4 +356,21 @@ document.addEventListener('DOMContentLoaded', function () {
 			}
 		}
 	});
+
+	// The desktop-only hours calendar is absolutely positioned and cannot follow the search panel in normal flow.
+	// Keep this helper local so it does not replace the alerts script's separate moveCalendar function.
+	function moveCalendar(stepSize) {
+		// The calendar is not shown on mobile; unchanged search heights also require no animation.
+		if (mobileBreakpoint.matches || !stepSize) {
+			return;
+		}
+		const calendar = jQuery('.gldp-default');
+		// Other desktop pages have no calendar to reposition.
+		if (!calendar.length) {
+			return;
+		}
+		// Relative targets are resolved as queued animations start, preserving rapid-toggle offsets.
+		// Match the search panel's 250ms height-transition duration.
+		calendar.animate({ top: '+=' + stepSize }, 250);
+	}
 });
