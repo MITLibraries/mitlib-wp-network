@@ -128,6 +128,7 @@ body.home {
       position: relative;
 
       i {
+        font-family: "Font Awesome 7 Pro";
         position: absolute;
         top: 13px;
         left: 12px;
