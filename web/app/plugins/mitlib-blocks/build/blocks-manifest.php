@@ -24,7 +24,6 @@ return array(
 		),
 		'textdomain' => 'mitlib-blocks',
 		'editorScript' => 'file:./index.js',
-		'style' => 'fontawesome',
 		'render' => 'file:./render.php'
 	),
 	'featured-and-events-section' => array(
@@ -328,7 +327,6 @@ return array(
 		),
 		'textdomain' => 'mitlib-blocks',
 		'editorScript' => 'file:./index.js',
-		'style' => 'fontawesome',
 		'render' => 'file:./render.php'
 	),
 	'using-item' => array(

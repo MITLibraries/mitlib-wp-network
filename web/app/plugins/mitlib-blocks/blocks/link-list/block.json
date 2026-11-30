@@ -13,6 +13,5 @@
 	},
 	"textdomain": "mitlib-blocks",
 	"editorScript": "file:./index.js",
-	"style": "fontawesome",
 	"render": "file:./render.php"
 }
