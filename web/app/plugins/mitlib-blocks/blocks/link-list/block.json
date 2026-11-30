@@ -13,6 +13,6 @@
 	},
 	"textdomain": "mitlib-blocks",
 	"editorScript": "file:./index.js",
-	"style": [ "file:./style-index.css", "fontawesome" ],
+	"style": "fontawesome",
 	"render": "file:./render.php"
 }
