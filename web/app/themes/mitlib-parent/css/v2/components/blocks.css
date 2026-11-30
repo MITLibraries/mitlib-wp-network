@@ -138,7 +138,7 @@
 }
 
 /* LINK LIST BLOCK */
-.wp-block-mitlib-link-list {
+.wp-block-mitlib-link-list, .long-form-content ul.wp-block-mitlib-link-list {
 	display: grid;
 	gap: 0;
 	list-style: none;
