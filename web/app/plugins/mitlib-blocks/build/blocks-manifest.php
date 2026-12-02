@@ -21,6 +21,14 @@ return array(
 			'showEvents' => array(
 				'type' => 'boolean',
 				'default' => true
+			),
+			'eventCount' => array(
+				'type' => 'number',
+				'enum' => array(
+					2,
+					5
+				),
+				'default' => 2
 			)
 		),
 		'supports' => array(

@@ -14,7 +14,12 @@ import {
 	InspectorControls,
 	store as blockEditorStore,
 } from '@wordpress/block-editor';
-import { Notice, PanelBody, ToggleControl } from '@wordpress/components';
+import {
+	Notice,
+	PanelBody,
+	SelectControl,
+	ToggleControl,
+} from '@wordpress/components';
 import './editor.scss';
 
 const MIN_ITEMS = 3;
@@ -90,7 +95,7 @@ const TEMPLATE = [
 ];
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
-	const { heading, showEvents } = attributes;
+	const { heading, showEvents, eventCount } = attributes;
 	const { updateBlockAttributes } = useDispatch( blockEditorStore );
 
 	const innerBlocks = useSelect(
@@ -145,6 +150,31 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							setAttributes( { showEvents: value } )
 						}
 					/>
+					{ showEvents && (
+						<SelectControl
+							label={ __( 'Number of events', 'mitlib-blocks' ) }
+							value={ eventCount }
+							options={ [
+								{
+									label: __(
+										'Show up to 2 events',
+										'mitlib-blocks'
+									),
+									value: 2,
+								},
+								{
+									label: __(
+										'Show up to 5 events',
+										'mitlib-blocks'
+									),
+									value: 5,
+								},
+							] }
+							onChange={ ( value ) =>
+								setAttributes( { eventCount: Number( value ) } )
+							}
+						/>
+					) }
 				</PanelBody>
 			</InspectorControls>
 			<RichText
