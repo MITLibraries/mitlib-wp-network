@@ -7,6 +7,7 @@ import {
 	MediaUploadCheck,
 } from '@wordpress/block-editor';
 import {
+	BaseControl,
 	PanelBody,
 	SelectControl,
 	TextControl,
@@ -114,56 +115,61 @@ export default function Edit( { attributes, setAttributes } ) {
 							setAttributes( { imagePosition: value } )
 						}
 					/>
-					<MediaUploadCheck>
-						<MediaUpload
-							onSelect={ onSelectImage }
-							allowedTypes={ [ 'image' ] }
-							value={ imageId }
-							render={ ( { open } ) => (
-								<>
-									{ imageUrl && (
-										<Button
-											className="mitlib-featured-item-image-preview"
-											onClick={ open }
-											label={ __(
-												'Edit image details',
-												'mitlib-blocks'
-											) }
-											showTooltip
-										>
-											<img
-												src={ imageUrl }
-												alt={ imageAlt }
-											/>
-										</Button>
-									) }
-									<Button
-										variant="secondary"
-										onClick={ open }
-									>
-										{ imageUrl
-											? __(
-													'Replace image',
-													'mitlib-blocks'
-												)
-											: __(
-													'Select image',
+					<BaseControl
+						id="featured-item-image"
+						label={ __( 'Image to display', 'mitlib-blocks' ) }
+					>
+						<MediaUploadCheck>
+							<MediaUpload
+								onSelect={ onSelectImage }
+								allowedTypes={ [ 'image' ] }
+								value={ imageId }
+								render={ ( { open } ) => (
+									<>
+										{ imageUrl && (
+											<Button
+												className="mitlib-featured-item-image-preview"
+												onClick={ open }
+												label={ __(
+													'Edit image details',
 													'mitlib-blocks'
 												) }
-									</Button>
-								</>
+												showTooltip
+											>
+												<img
+													src={ imageUrl }
+													alt={ imageAlt }
+												/>
+											</Button>
+										) }
+										<Button
+											variant="secondary"
+											onClick={ open }
+										>
+											{ imageUrl
+												? __(
+														'Replace image',
+														'mitlib-blocks'
+													)
+												: __(
+														'Select image',
+														'mitlib-blocks'
+													) }
+										</Button>
+									</>
+								) }
+							/>
+							{ imageUrl && (
+								<Button
+									variant="tertiary"
+									isDestructive
+									onClick={ clearImage }
+								>
+									{ __( 'Remove image', 'mitlib-blocks' ) }
+								</Button>
 							) }
-						/>
-						{ imageUrl && (
-							<Button
-								variant="link"
-								isDestructive
-								onClick={ clearImage }
-							>
-								{ __( 'Remove image', 'mitlib-blocks' ) }
-							</Button>
-						) }
-					</MediaUploadCheck>
+						</MediaUploadCheck>
+					</BaseControl>
 				</PanelBody>
 			</InspectorControls>
 			{ showThumb && (

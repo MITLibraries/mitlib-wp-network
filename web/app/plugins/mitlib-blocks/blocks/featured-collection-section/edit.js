@@ -12,6 +12,7 @@ import {
 	useBlockProps,
 } from '@wordpress/block-editor';
 import {
+	BaseControl,
 	Button,
 	Notice,
 	PanelBody,
@@ -128,38 +129,54 @@ export default function Edit( props ) {
 							setAttributes( { linkText: value } )
 						}
 					/>
-				</PanelBody>
-				<PanelBody title="Image">
-					<MediaUploadCheck>
-						<MediaUpload
-							allowedTypes={ [ 'image' ] }
-							value={ imageId }
-							onSelect={ ( media ) =>
-								setAttributes( {
-									imageId: media.id,
-									imageUrl: media.url,
-								} )
-							}
-							render={ ( { open } ) => (
-								<Button variant="secondary" onClick={ open }>
-									{ imageUrl
-										? 'Replace image'
-										: 'Select image' }
-								</Button>
-							) }
-						/>
-					</MediaUploadCheck>
-					{ imageUrl && (
-						<Button
-							variant="tertiary"
-							isDestructive
-							onClick={ () =>
-								setAttributes( { imageId: 0, imageUrl: '' } )
-							}
-						>
-							Remove image
-						</Button>
-					) }
+					<BaseControl
+						id="featured-collection-image"
+						label={ __( 'Image to display', 'mitlib-blocks' ) }
+					>
+						{ imageUrl && (
+							<img
+								className="featured-collection-image-preview"
+								src={ imageUrl }
+								alt=""
+							/>
+						) }
+						<MediaUploadCheck>
+							<MediaUpload
+								allowedTypes={ [ 'image' ] }
+								value={ imageId }
+								onSelect={ ( media ) =>
+									setAttributes( {
+										imageId: media.id,
+										imageUrl: media.url,
+									} )
+								}
+								render={ ( { open } ) => (
+									<Button
+										variant="secondary"
+										onClick={ open }
+									>
+										{ imageUrl
+											? 'Replace image'
+											: 'Select image' }
+									</Button>
+								) }
+							/>
+						</MediaUploadCheck>
+						{ imageUrl && (
+							<Button
+								variant="tertiary"
+								isDestructive
+								onClick={ () =>
+									setAttributes( {
+										imageId: 0,
+										imageUrl: '',
+									} )
+								}
+							>
+								Remove image
+							</Button>
+						) }
+					</BaseControl>
 				</PanelBody>
 			</InspectorControls>
 			<section className="featured-collection-preview">

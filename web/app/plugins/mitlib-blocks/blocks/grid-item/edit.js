@@ -61,6 +61,18 @@ export default function Edit( { attributes, setAttributes } ) {
 						id="grid-item-image"
 						label={ __( 'Image to display', 'mitlib-blocks' ) }
 					>
+						{ imageUrl && (
+							<img
+								src={ imageUrl }
+								alt={ imageAlt }
+								style={ {
+									display: 'block',
+									height: 'auto',
+									marginBottom: '8px',
+									maxWidth: '100%',
+								} }
+							/>
+						) }
 						<MediaUploadCheck>
 							<MediaUpload
 								allowedTypes={ [ 'image' ] }
@@ -91,7 +103,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							/>
 							{ imageUrl && (
 								<Button
-									variant="link"
+									variant="tertiary"
 									isDestructive
 									onClick={ () =>
 										setAttributes( {
