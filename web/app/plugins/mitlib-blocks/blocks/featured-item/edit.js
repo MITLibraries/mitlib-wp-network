@@ -93,6 +93,10 @@ export default function Edit( { attributes, setAttributes } ) {
 						onChange={ ( value ) =>
 							setAttributes( { description: value } )
 						}
+						help={ __(
+							'<em> and <i> tags are allowed.',
+							'mitlib-blocks'
+						) }
 					/>
 					<TextControl
 						label={ __( 'Link URL', 'mitlib-blocks' ) }
@@ -178,9 +182,11 @@ export default function Edit( { attributes, setAttributes } ) {
 					className="mitlib-featured-item-card__title"
 					value={ title || __( '(No title set)', 'mitlib-blocks' ) }
 				/>
-				<p className="mitlib-featured-item-card__description">
-					{ description }
-				</p>
+				<RichText.Content
+					tagName="p"
+					className="mitlib-featured-item-card__description"
+					value={ description }
+				/>
 			</div>
 		</div>
 	);
