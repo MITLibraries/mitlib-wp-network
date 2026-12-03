@@ -98,7 +98,7 @@
 		margin-bottom: 0 !important;
 	}
 
-	i {
+	i[class^="fa-"] {
 		color: #666;
 		display: inline-flex;
 		align-items: center;
@@ -109,8 +109,8 @@
 		transition: transform 0.25s ease-in-out;
 	}
 
-	&:hover i,
-	&:focus-within i {
+	&:hover i[class^="fa-"],
+	&:focus-within i[class^="fa-"] {
 		color: #00f;
 		transform: translateX(8px);
 	}

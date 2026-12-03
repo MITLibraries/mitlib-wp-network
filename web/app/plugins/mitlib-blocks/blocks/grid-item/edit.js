@@ -2,6 +2,7 @@ import {
 	InspectorControls,
 	MediaUpload,
 	MediaUploadCheck,
+	RichText,
 	useBlockProps,
 } from '@wordpress/block-editor';
 import {
@@ -32,6 +33,10 @@ export default function Edit( { attributes, setAttributes } ) {
 								setAttributes( { title: 'Grid item' } );
 							}
 						} }
+						help={ __(
+							'<em> and <i> tags are allowed.',
+							'mitlib-blocks'
+						) }
 					/>
 					<TextareaControl
 						label={ __( 'Description', 'mitlib-blocks' ) }
@@ -39,6 +44,10 @@ export default function Edit( { attributes, setAttributes } ) {
 						onChange={ ( value ) =>
 							setAttributes( { description: value } )
 						}
+						help={ __(
+							'<em> and <i> tags are allowed.',
+							'mitlib-blocks'
+						) }
 					/>
 					<TextControl
 						label={ __( 'Link URL', 'mitlib-blocks' ) }
@@ -103,8 +112,13 @@ export default function Edit( { attributes, setAttributes } ) {
 				{ imageUrl && <img src={ imageUrl } alt={ imageAlt } /> }
 				<div className="grid-item-content">
 					<div className="grid-item-text">
-						<h3>{ title }</h3>
-						{ description && <p>{ description }</p> }
+						<RichText.Content tagName="h3" value={ title } />
+						{ description && (
+							<RichText.Content
+								tagName="p"
+								value={ description }
+							/>
+						) }
 					</div>
 					{ linkUrl && (
 						<i

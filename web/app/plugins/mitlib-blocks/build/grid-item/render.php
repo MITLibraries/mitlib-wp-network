@@ -10,6 +10,10 @@ $description = $attributes['description'] ?? '';
 $link_url    = esc_url( $attributes['linkUrl'] ?? '' );
 $image_url   = $attributes['imageUrl'] ?? '';
 $image_alt   = $attributes['imageAlt'] ?? '';
+$item_allowed_html = array(
+	'em' => array(),
+	'i'  => array(),
+);
 ?>
 <div <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Wrapper attributes are escaped by WordPress. ?>>
 	<?php if ( '' !== $image_url ) : ?>
@@ -19,13 +23,13 @@ $image_alt   = $attributes['imageAlt'] ?? '';
 		<div class="grid-item-text">
 			<h3>
 				<?php if ( '' !== $link_url ) : ?>
-					<a class="grid-item-link" href="<?php echo $link_url; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- URL was escaped above. ?>"><?php echo esc_html( $item_title ); ?></a>
+					<a class="grid-item-link" href="<?php echo $link_url; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- URL was escaped above. ?>"><?php echo wp_kses( $item_title, $item_allowed_html ); ?></a>
 				<?php else : ?>
-					<?php echo esc_html( $item_title ); ?>
+					<?php echo wp_kses( $item_title, $item_allowed_html ); ?>
 				<?php endif; ?>
 			</h3>
 			<?php if ( '' !== $description ) : ?>
-				<p><?php echo esc_html( $description ); ?></p>
+				<p><?php echo wp_kses( $description, $item_allowed_html ); ?></p>
 			<?php endif; ?>
 		</div>
 		<?php if ( '' !== $link_url ) : ?>
