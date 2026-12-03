@@ -1,0 +1,1 @@
+(()=>{"use strict";const n=window.wp.blocks,o=window.wp.blockEditor,s=window.ReactJSXRuntime,t=JSON.parse('{"UU":"mitlib/link-list"}');(0,n.registerBlockType)(t.UU,{edit:function(){const n=(0,o.useBlockProps)(),t=(0,o.useInnerBlocksProps)(n);return(0,s.jsx)("div",{...t})},save:function(){return(0,s.jsx)(o.InnerBlocks.Content,{})}})})();

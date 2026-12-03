@@ -35,3 +35,174 @@
     margin-top: var(--sp-800);
     margin-bottom: var(--sp-800);
 }
+
+/* CONTENT GRID BLOCK */
+.wp-block-mitlib-content-grid {
+	display: grid;
+	gap: 1rem;
+	grid-template-columns: repeat(1, minmax(0, 1fr));
+	margin: var(--sp-600) inherit var(--sp-1000);
+}
+
+
+@media (min-width: 600px) {
+	.wp-block-mitlib-content-grid.has-2-columns {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.wp-block-mitlib-content-grid.has-3-columns {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.wp-block-mitlib-content-grid.has-4-columns {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+.wp-block-mitlib-grid-item {
+	position: relative;
+	background-color: var(--color-bg-secondary);
+
+	.grid-item-content {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: var(--sp-400) var(--sp-600);
+	}
+
+	.grid-item-text {
+		min-width: 0;
+
+        h3 {
+            font-size: 18px;
+            margin-top: 0;
+            margin-bottom: var(--sp-100);		
+        }        
+	}
+
+	.grid-item-link::after {
+		position: absolute;
+		inset: 0;
+		content: "";
+	}
+
+	img {
+		max-width: 100%;
+		width: 100%;
+		height: auto;
+	}
+
+	.grid-item-content .grid-item-text p {
+		color: #4d4d4d;
+		margin-bottom: 0 !important;
+	}
+
+	i {
+		color: #666;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 16px;
+		flex-shrink: 0;
+		line-height: 1em;
+		transition: transform 0.25s ease-in-out;
+	}
+
+	&:hover i,
+	&:focus-within i {
+		color: #00f;
+		transform: translateX(8px);
+	}
+
+	a {
+		text-decoration: underline;
+		text-decoration-color: #00f !important;
+		transition: all .25s ease-in-out 0s;
+		
+		&::after{
+			transition: all .25s ease-in-out 0s;
+			outline: 2px solid transparent;
+			outline-offset: 2px;			
+		}
+
+	}
+
+	a:hover {
+		text-decoration: underline !important;
+	}
+
+	a:focus-visible::after {
+		outline: 2px solid #00a0cc;
+	}
+}
+
+/* LINK LIST BLOCK */
+.wp-block-mitlib-link-list, .long-form-content ul.wp-block-mitlib-link-list {
+	display: grid;
+	gap: 0;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+
+	.wp-block-mitlib-link-item {
+		position: relative;
+		border-bottom: 1px solid var(--color-border-default);
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		margin: 0;
+		padding: var(--sp-400) var(--sp-600) var(--sp-400) 0;
+
+		&:last-child {
+			border-bottom: none;
+		}
+	}
+
+	.link-item-text {
+		min-width: 0;
+
+		a {
+			font-size: 18px;
+			font-weight: 500;
+			text-decoration: underline;
+			text-decoration-color: var(--color-blue-500) !important;
+			transition: all 0.25s ease-in-out;
+
+			&::after {
+				position: absolute;
+				inset: 0;
+				content: "";
+			}
+
+			&:focus-visible::after {
+				outline: 2px solid var(--color-focus-light);
+				outline-offset: var(--sp-050);
+			}
+
+			&:hover {
+				color: var(--color-blue-500);
+				text-decoration: underline;
+			}
+		}
+
+		p {
+			color: var(--color-text-secondary);
+			margin-bottom: 0 !important;
+            margin-top: var(--sp-050);
+		}
+	}
+
+	.link-item-arrow {
+		color: var(--color-icon-quiet);
+		flex-shrink: 0;
+		transition: transform 0.2s ease-in-out;
+	}
+
+	.wp-block-mitlib-link-item:hover .link-item-arrow,
+	.wp-block-mitlib-link-item:focus-within .link-item-arrow {
+		color: var(--color-blue-500);
+		transform: translateX(8px);
+	}
+}
