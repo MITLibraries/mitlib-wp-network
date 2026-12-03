@@ -37,12 +37,9 @@ export default function Edit( { attributes, setAttributes } ) {
 			</InspectorControls>
 			<div { ...useBlockProps() }>
 				<div className="link-item-text">
-					{ title && url ? (
-						<a href={ url }>{ title }</a>
-					) : (
+					{ title || (
 						<span>
-							{ title ||
-								__( 'Add a link title', 'mitlib-blocks' ) }
+							{ __( 'Add a link title', 'mitlib-blocks' ) }
 						</span>
 					) }
 					{ description && <p>{ description }</p> }
