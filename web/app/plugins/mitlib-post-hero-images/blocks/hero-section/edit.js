@@ -59,13 +59,35 @@ export default function Edit( { attributes, setAttributes } ) {
 				<PanelBody title={ __( 'Hero Image', 'mitlib-post-hero-images' ) }>
 					{ hasResolvedHeroImages ? (
 						<SelectControl
-							label={ __( 'Hero image', 'mitlib-post-hero-images' ) }
+							label={ __( 'Hero image to display', 'mitlib-post-hero-images' ) }
 							value={ heroImageId }
 							options={ heroImageOptions }
 							onChange={ ( value ) =>
 								setAttributes( {
 									heroImageId: Number( value ),
 								} )
+							}
+							help={
+								<>
+									{ __(
+										'These pull from the',
+										'mitlib-post-hero-images'
+									) }{ ' ' }
+									<a
+										href="edit.php?post_type=hero_images"
+										target="_blank"
+										rel="noopener noreferrer"
+									>
+										{ __(
+											'Hero Images',
+											'mitlib-post-hero-images'
+										) }
+									</a>{ ' ' }
+									{ __(
+										'post type. Add or edit hero images there.',
+										'mitlib-post-hero-images'
+									) }
+								</>
 							}
 						/>
 					) : (

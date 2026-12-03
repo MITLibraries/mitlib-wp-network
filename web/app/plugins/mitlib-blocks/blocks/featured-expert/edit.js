@@ -80,11 +80,27 @@ export default function Edit( { attributes, setAttributes } ) {
 				<PanelBody title={ __( 'Featured Expert', 'mitlib-blocks' ) }>
 					{ hasResolvedExperts ? (
 						<SelectControl
-							label={ __( 'Featured expert', 'mitlib-blocks' ) }
+							label={ __( 'Expert to feature', 'mitlib-blocks' ) }
 							value={ expertId }
 							options={ expertOptions }
 							onChange={ ( value ) =>
 								setAttributes( { expertId: Number( value ) } )
+							}
+							help={
+								<>
+									{ __(
+										'These pull from the',
+										'mitlib-blocks'
+									) }{ ' ' }
+									<a
+										href="edit.php?post_type=experts"
+										target="_blank"
+										rel="noopener noreferrer"
+									>
+										{ __( 'Experts', 'mitlib-blocks' ) }
+									</a>{ ' ' }
+									{ __( 'post type. Add or edit experts there.', 'mitlib-blocks' ) }
+								</>
 							}
 						/>
 					) : (
