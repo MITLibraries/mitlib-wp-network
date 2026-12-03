@@ -6,16 +6,12 @@ import {
 import { PanelBody, RangeControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
-const ALLOWED_BLOCKS = [ 'mitlib/grid-item' ];
-
 export default function Edit( { attributes, setAttributes } ) {
 	const { columns } = attributes;
 	const blockProps = useBlockProps( {
 		className: `has-${ columns }-columns`,
 	} );
-	const innerBlocksProps = useInnerBlocksProps( blockProps, {
-		allowedBlocks: ALLOWED_BLOCKS,
-	} );
+	const innerBlocksProps = useInnerBlocksProps( blockProps );
 
 	return (
 		<>
