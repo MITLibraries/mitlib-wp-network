@@ -16,6 +16,14 @@
     "showEvents": {
       "type": "boolean",
       "default": true
+    },
+    "eventCount": {
+      "type": "number",
+      "enum": [
+        2,
+        5
+      ],
+      "default": 2
     }
   },
   "supports": {
