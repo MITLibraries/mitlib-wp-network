@@ -5,6 +5,7 @@ import {
 	useBlockProps,
 } from '@wordpress/block-editor';
 import {
+	BaseControl,
 	Button,
 	PanelBody,
 	TextareaControl,
@@ -47,44 +48,55 @@ export default function Edit( { attributes, setAttributes } ) {
 							setAttributes( { linkUrl: value } )
 						}
 					/>
-					<MediaUploadCheck>
-						<MediaUpload
-							allowedTypes={ [ 'image' ] }
-							value={ imageId }
-							onSelect={ ( media ) =>
-								setAttributes( {
-									imageId: media.id,
-									imageUrl: media.url,
-									imageAlt: media.alt || '',
-								} )
-							}
-							render={ ( { open } ) => (
-								<Button variant="secondary" onClick={ open }>
-									{ imageUrl
-										? __( 'Replace image', 'mitlib-blocks' )
-										: __(
-												'Select image',
-												'mitlib-blocks'
-											) }
-								</Button>
-							) }
-						/>
-						{ imageUrl && (
-							<Button
-								variant="link"
-								isDestructive
-								onClick={ () =>
+					<BaseControl
+						id="grid-item-image"
+						label={ __( 'Image to display', 'mitlib-blocks' ) }
+					>
+						<MediaUploadCheck>
+							<MediaUpload
+								allowedTypes={ [ 'image' ] }
+								value={ imageId }
+								onSelect={ ( media ) =>
 									setAttributes( {
-										imageId: 0,
-										imageUrl: '',
-										imageAlt: '',
+										imageId: media.id,
+										imageUrl: media.url,
+										imageAlt: media.alt || '',
 									} )
 								}
-							>
-								{ __( 'Remove image', 'mitlib-blocks' ) }
-							</Button>
-						) }
-					</MediaUploadCheck>
+								render={ ( { open } ) => (
+									<Button
+										variant="secondary"
+										onClick={ open }
+									>
+										{ imageUrl
+											? __(
+													'Replace image',
+													'mitlib-blocks'
+												)
+											: __(
+													'Select image',
+													'mitlib-blocks'
+												) }
+									</Button>
+								) }
+							/>
+							{ imageUrl && (
+								<Button
+									variant="link"
+									isDestructive
+									onClick={ () =>
+										setAttributes( {
+											imageId: 0,
+											imageUrl: '',
+											imageAlt: '',
+										} )
+									}
+								>
+									{ __( 'Remove image', 'mitlib-blocks' ) }
+								</Button>
+							) }
+						</MediaUploadCheck>
+					</BaseControl>
 				</PanelBody>
 			</InspectorControls>
 			<div { ...useBlockProps() }>
