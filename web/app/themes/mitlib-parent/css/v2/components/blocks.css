@@ -1,5 +1,5 @@
 /* Global styles for MIT Libraries blocks */
-.block-editor-block-list__layout .block-editor-block-list__block:hover:not(:has(.block-editor-block-list__block:hover)):not(:focus, .is-highlighted, .is-highlighted ~ .is-multi-selected)::after {
+.block-editor-block-list__layout .block-editor-block-list__block:hover:not(:has(.block-editor-block-list__block:hover)):not(:focus, .is-selected, .is-highlighted, .is-highlighted ~ .is-multi-selected)::after {
 	content: "";
 	position: absolute;
 	inset: 0;
@@ -10,6 +10,7 @@
 
 .block-editor-block-list__layout .block-editor-block-list__block.is-highlighted::after,
 .block-editor-block-list__layout .block-editor-block-list__block.is-highlighted ~ .is-multi-selected::after,
+.block-editor-block-list__layout .block-editor-block-list__block.is-selected::after,
 .block-editor-block-list__layout .block-editor-block-list__block:focus::after {
 	content: "";
 	position: absolute;
