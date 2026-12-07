@@ -48,6 +48,12 @@
     }
 }
 
+/* IMAGE: override core's "Rounded" style (9999px) with 4px */
+.wp-block-image.is-style-rounded img,
+.wp-block-image .is-style-rounded img {
+    border-radius: var(--radius-sm);
+}
+
 /* Add the custom class "callout-background" to give an element a gray background and padding */
 .callout-background {
     background-color: var(--color-bg-secondary);
