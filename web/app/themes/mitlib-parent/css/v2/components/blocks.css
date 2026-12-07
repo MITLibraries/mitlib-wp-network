@@ -54,6 +54,16 @@
     border-radius: var(--radius-sm);
 }
 
+/* IMAGE WIDTH: set by the "Image Width" sidebar control. Actual size is the default (no class). !important overrides inline width set by resizing. */
+.wp-block-image.is-width-full {
+    width: 100%;
+}
+
+.wp-block-image.is-width-full img {
+    width: 100% !important;
+    height: auto;
+}
+
 /* Add the custom class "callout-background" to give an element a gray background and padding */
 .callout-background {
     background-color: var(--color-bg-secondary);
