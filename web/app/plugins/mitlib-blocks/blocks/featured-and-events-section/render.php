@@ -12,6 +12,7 @@
 $featured_count = count( $block->parsed_block['innerBlocks'] ?? array() );
 
 $show_events = ! isset( $attributes['showEvents'] ) || $attributes['showEvents'];
+$event_count = isset( $attributes['eventCount'] ) && 5 === $attributes['eventCount'] ? 5 : 2;
 
 ?><section id="featured-and-events">
 	<div class="content-wrapper">
@@ -93,10 +94,10 @@ $show_events = ! isset( $attributes['showEvents'] ) || $attributes['showEvents']
 				wp_reset_postdata();
 			endif;
 
-			if ( count( $featured_events ) >= 2 ) {
-				$display_events = array_slice( $featured_events, 0, 2 );
-			} elseif ( count( $featured_events ) === 1 ) {
-				$display_events = array_merge( $featured_events, array_slice( $regular_events, 0, 1 ) );
+			if ( count( $featured_events ) >= $event_count ) {
+				$display_events = array_slice( $featured_events, 0, $event_count );
+			} elseif ( count( $featured_events ) > 0 ) {
+				$display_events = array_merge( $featured_events, array_slice( $regular_events, 0, $event_count - count( $featured_events ) ) );
 				usort(
 					$display_events,
 					function ( $a, $b ) {
@@ -104,7 +105,7 @@ $show_events = ! isset( $attributes['showEvents'] ) || $attributes['showEvents']
 					}
 				);
 			} else {
-				$display_events = array_slice( $regular_events, 0, 2 );
+				$display_events = array_slice( $regular_events, 0, $event_count );
 			}
 
 			if ( count( $display_events ) > 0 ) {
