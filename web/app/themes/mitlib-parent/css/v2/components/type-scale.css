@@ -115,7 +115,10 @@ a.link-on-dark {
     margin-top: 1em;
   }
 
-  p {margin-bottom: 1em !important;}
+  p {
+    margin-bottom: 1em !important;
+    line-height: 1.7;
+  }
 
   ul, ol {
     margin-left: 1.75em;

@@ -30,7 +30,7 @@ $item_image_pos   = $attributes['imagePosition'] ?? 'above';
 $item_has_image   = 'none' !== $item_image_pos && ( $item_image_id || $item_image_url );
 $item_classes     = 'featured-item' . ( $item_has_image && 'left' === $item_image_pos ? ' side-by-side' : '' );
 
-// Titles may carry light emphasis markup from the editor.
+// Titles and descriptions may carry light emphasis markup from the editor.
 $item_allowed_html = array(
 	'em'     => array(),
 	'i'      => array(),
@@ -59,7 +59,7 @@ $item_allowed_html = array(
 				<?php echo wp_kses( $item_title, $item_allowed_html ); ?>
 			<?php endif; ?>
 			</h3>
-			<p><?php echo esc_html( $item_description ); ?></p>
+			<p><?php echo wp_kses( $item_description, $item_allowed_html ); ?></p>
 		</hgroup>
 	</div>
 </article>

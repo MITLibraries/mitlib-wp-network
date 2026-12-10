@@ -8,9 +8,11 @@ import {
 	InspectorControls,
 	MediaUpload,
 	MediaUploadCheck,
+	RichText,
 	useBlockProps,
 } from '@wordpress/block-editor';
 import {
+	BaseControl,
 	Button,
 	Notice,
 	PanelBody,
@@ -20,6 +22,7 @@ import {
 } from '@wordpress/components';
 import { useDispatch } from '@wordpress/data';
 import { useEffect } from '@wordpress/element';
+import { __ } from '@wordpress/i18n';
 /**
  * Lets webpack process CSS, SASS or SCSS files referenced in JavaScript files.
  * Those files can contain any CSS code that gets applied to the editor.
@@ -95,6 +98,10 @@ export default function Edit( props ) {
 						onChange={ ( value ) =>
 							setAttributes( { title: value } )
 						}
+						help={ __(
+							'<em> and <i> tags are allowed.',
+							'mitlib-blocks'
+						) }
 					/>
 					<TextareaControl
 						label="Description"
@@ -102,6 +109,10 @@ export default function Edit( props ) {
 						onChange={ ( value ) =>
 							setAttributes( { description: value } )
 						}
+						help={ __(
+							'<em> and <i> tags are allowed.',
+							'mitlib-blocks'
+						) }
 					/>
 					<TextControl
 						label="Link URL"
@@ -118,38 +129,54 @@ export default function Edit( props ) {
 							setAttributes( { linkText: value } )
 						}
 					/>
-				</PanelBody>
-				<PanelBody title="Image">
-					<MediaUploadCheck>
-						<MediaUpload
-							allowedTypes={ [ 'image' ] }
-							value={ imageId }
-							onSelect={ ( media ) =>
-								setAttributes( {
-									imageId: media.id,
-									imageUrl: media.url,
-								} )
-							}
-							render={ ( { open } ) => (
-								<Button variant="secondary" onClick={ open }>
-									{ imageUrl
-										? 'Replace image'
-										: 'Select image' }
-								</Button>
-							) }
-						/>
-					</MediaUploadCheck>
-					{ imageUrl && (
-						<Button
-							variant="tertiary"
-							isDestructive
-							onClick={ () =>
-								setAttributes( { imageId: 0, imageUrl: '' } )
-							}
-						>
-							Remove image
-						</Button>
-					) }
+					<BaseControl
+						id="featured-collection-image"
+						label={ __( 'Image to display', 'mitlib-blocks' ) }
+					>
+						{ imageUrl && (
+							<img
+								className="featured-collection-image-preview"
+								src={ imageUrl }
+								alt=""
+							/>
+						) }
+						<MediaUploadCheck>
+							<MediaUpload
+								allowedTypes={ [ 'image' ] }
+								value={ imageId }
+								onSelect={ ( media ) =>
+									setAttributes( {
+										imageId: media.id,
+										imageUrl: media.url,
+									} )
+								}
+								render={ ( { open } ) => (
+									<Button
+										variant="secondary"
+										onClick={ open }
+									>
+										{ imageUrl
+											? 'Replace image'
+											: 'Select image' }
+									</Button>
+								) }
+							/>
+						</MediaUploadCheck>
+						{ imageUrl && (
+							<Button
+								variant="tertiary"
+								isDestructive
+								onClick={ () =>
+									setAttributes( {
+										imageId: 0,
+										imageUrl: '',
+									} )
+								}
+							>
+								Remove image
+							</Button>
+						) }
+					</BaseControl>
 				</PanelBody>
 			</InspectorControls>
 			<section className="featured-collection-preview">
@@ -170,8 +197,8 @@ export default function Edit( props ) {
 						<h2 className="screen-reader-text">
 							Featured { featuredItemType }
 						</h2>
-						<h3>{ title }</h3>
-						<p>{ description }</p>
+						<RichText.Content tagName="h3" value={ title } />
+						<RichText.Content tagName="p" value={ description } />
 						{ linkUrl && (
 							<a
 								className="button secondary"

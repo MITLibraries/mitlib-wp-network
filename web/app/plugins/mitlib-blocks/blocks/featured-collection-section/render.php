@@ -21,6 +21,11 @@ if ( $image_id ) {
 } elseif ( 'https://libraries.mit.edu/app/uploads/2026/10/nyi_QvYE.jpeg' === $image_url ) {
 	$image_alt = "A 1920s photograph of two men standing on a car and waving from the top of a building's roof.";
 }
+
+$item_allowed_html = array(
+	'em' => array(),
+	'i'  => array(),
+);
 ?>
 <section id="featured-collection">
 	<div class="content-wrapper">
@@ -40,8 +45,8 @@ if ( $image_id ) {
 		</div>
 		<div class="featured-collection-content">
 			<h2 class="sr">Featured <?php echo esc_html( $featured_item_type ); ?></h2>
-			<h3><?php echo esc_html( $attributes['title'] ); ?></h3>
-			<p><?php echo esc_html( $attributes['description'] ); ?></p>
+			<h3><?php echo wp_kses( $attributes['title'], $item_allowed_html ); ?></h3>
+			<p><?php echo wp_kses( $attributes['description'], $item_allowed_html ); ?></p>
 			<?php if ( $attributes['linkUrl'] ) : ?>
 			<a
 				class="button secondary"

@@ -1,4 +1,24 @@
 /* Global styles for MIT Libraries blocks */
+.block-editor-block-list__layout .block-editor-block-list__block:hover:not(:has(.block-editor-block-list__block:hover)):not(:focus, .is-selected, .is-highlighted, .is-highlighted ~ .is-multi-selected)::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	outline: 2px solid var(--color-gray-500) !important;
+	pointer-events: none;
+	z-index: 1;
+}
+
+.block-editor-block-list__layout .block-editor-block-list__block.is-highlighted::after,
+.block-editor-block-list__layout .block-editor-block-list__block.is-highlighted ~ .is-multi-selected::after,
+.block-editor-block-list__layout .block-editor-block-list__block.is-selected::after,
+.block-editor-block-list__layout .block-editor-block-list__block:focus::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	outline: 2px solid var(--color-focus-light) !important;
+	pointer-events: none;
+	z-index: 1;
+}
 
 /* Buttons */
 .wp-block-button .wp-block-button__link {
@@ -26,6 +46,12 @@
         background-color: var(--color-button-hover-bg-secondary);
         color: var(--color-button-hover-text-secondary);
     }
+}
+
+/* IMAGE: override core's "Rounded" style (9999px) with 4px */
+.wp-block-image.is-style-rounded img,
+.wp-block-image .is-style-rounded img {
+    border-radius: var(--radius-sm);
 }
 
 /* Add the custom class "callout-background" to give an element a gray background and padding */
@@ -98,7 +124,7 @@
 		margin-bottom: 0 !important;
 	}
 
-	i {
+	i[class^="fa-"] {
 		color: #666;
 		display: inline-flex;
 		align-items: center;
@@ -109,8 +135,8 @@
 		transition: transform 0.25s ease-in-out;
 	}
 
-	&:hover i,
-	&:focus-within i {
+	&:hover i[class^="fa-"],
+	&:focus-within i[class^="fa-"] {
 		color: #00f;
 		transform: translateX(8px);
 	}
