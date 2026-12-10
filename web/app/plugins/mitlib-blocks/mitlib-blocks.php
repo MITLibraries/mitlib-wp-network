@@ -67,3 +67,33 @@ function register_category( $categories ) {
 	);
 }
 add_filter( 'block_categories_all', 'Mitlib\Blocks\register_category' );
+
+/**
+ * Enqueues the "Image Width" styles on the front end and in the editor. The width classes
+ * are added by the editor control below, so the styles must load wherever the image renders.
+ */
+function enqueue_image_width_styles() {
+	$plugin_version = get_file_data( __FILE__, array( 'Version' => 'Version' ) )['Version'];
+	wp_enqueue_style(
+		'mitlib-image-width',
+		plugins_url( 'css/image-width.css', __FILE__ ),
+		array(),
+		$plugin_version
+	);
+}
+add_action( 'enqueue_block_assets', 'Mitlib\Blocks\enqueue_image_width_styles' );
+
+/**
+ * Enqueues the editor script that adds the "Image Width" sidebar control to the core image block.
+ */
+function enqueue_image_width_controls() {
+	$plugin_version = get_file_data( __FILE__, array( 'Version' => 'Version' ) )['Version'];
+	wp_enqueue_script(
+		'mitlib-image-width-controls',
+		plugins_url( 'js/image-width-controls.js', __FILE__ ),
+		array( 'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-compose', 'wp-element', 'wp-hooks' ),
+		$plugin_version,
+		true
+	);
+}
+add_action( 'enqueue_block_editor_assets', 'Mitlib\Blocks\enqueue_image_width_controls' );

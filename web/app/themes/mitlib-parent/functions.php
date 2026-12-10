@@ -112,23 +112,6 @@ function filter_button_styles( $args, $block_name ) {
 add_filter( 'register_block_type_args', 'Mitlib\Parent\filter_button_styles', 10, 2 );
 
 /**
- * Loads the editor script that adds the "Image Width" sidebar control to the
- * core image block. The width classes it sets are styled in blocks.css.
- */
-function enqueue_image_width_controls() {
-	$theme_version = wp_get_theme()->get( 'Version' );
-
-	wp_enqueue_script(
-		'mitlib-image-width-controls',
-		get_template_directory_uri() . '/js/image-width-controls.js',
-		array( 'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-compose', 'wp-element', 'wp-hooks' ),
-		$theme_version,
-		true
-	);
-}
-add_action( 'enqueue_block_editor_assets', 'Mitlib\Parent\enqueue_image_width_controls' );
-
-/**
  * Ensure that the directories expected by SCSS compiler exist.
  *
  * The WP-SCSS plugin that we rely on to compile theme stylesheets requires that

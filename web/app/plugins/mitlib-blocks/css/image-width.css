@@ -1,0 +1,10 @@
+/* IMAGE WIDTH: set by the "Image Width" sidebar control.
+   Actual size has no class. !important overrides the inline resize width. */
+.wp-block-image.is-width-full {
+	width: 100%;
+}
+
+.wp-block-image.is-width-full img {
+	width: 100% !important;
+	height: auto;
+}
