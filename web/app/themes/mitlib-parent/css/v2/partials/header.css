@@ -75,6 +75,10 @@ div.institute-bar {
       height: 20px;
     }
 
+    > nav {
+      margin-right: var(--sp-500);
+    }
+
     > nav > ul {
       display: flex;
       gap: var(--sp-800);
@@ -146,7 +150,12 @@ section.library-navigation-bar {
           display: inline-block;
           padding: var(--sp-400) var(--sp-500);
 
-          &:hover { background-color: var(--color-gray-925); }
+          &:hover { 
+            background-color: var(--color-gray-925); 
+            text-decoration: underline;
+            text-decoration-color: var(--color-red-500);
+            text-underline-offset: 4px;   
+          }
           &:focus { outline: 2px solid var(--color-focus-light) !important; }
         }
 
@@ -154,10 +163,12 @@ section.library-navigation-bar {
           &::after {
             color: var(--color-gray-400);
             content: "\f078";
+            display: inline-block;
             font-family: "Font Awesome 6 Free";
             font-size: 12px;
             font-weight: 900;
-            padding-left: var(--sp-200);
+            padding-left: var(--sp-200);       
+            text-decoration: none;
           }
         }
 
@@ -559,12 +570,16 @@ dialog.mobile-menu-dialog {
 /* Navigation responsive behavior */
 /* ============================== */
 
-@media (max-width: 965px) {
+@media (max-width: 968px) {
   nav.main-header-navigation {
     ul li a {
       font-size: 16px; 
       padding: var(--sp-300) var(--sp-300);
     }
+  }
+
+  div.institute-bar .institute-wrapper > nav {
+    margin-right: var(--sp-300);
   }
 }
 
