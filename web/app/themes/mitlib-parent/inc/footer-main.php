@@ -13,9 +13,9 @@ namespace Mitlib\Parent;
 	<div class="links-all flex-container">
 		<div class="flex-item">
 			<h4><a href="/search">Search</a></h4>
-			<a href="/search-collections" class="link-sub">Search Our Collections</a>
+			<a href="/search-collections" class="link-sub">Articles, Books &amp; More</a>
 			<a href="/worldcat" class="link-sub">WorldCat</a>
-			<a href="https://libguides.mit.edu/az.php" class="link-sub">Databases A-Z</a>
+			<a href="https://libguides.mit.edu/az.php" class="link-sub">Research Databases</a>
 			<a href="/search-reserves" class="link-sub">Course reserves</a>
 			<a href="/site-search" class="link-sub">Site search</a>
 			<a href="/search" class="link-sub">More search options</a>
@@ -37,7 +37,7 @@ namespace Mitlib\Parent;
 		<div class="flex-item">
 			<h4><a href="/research-support">Research support</a></h4>
 			<a href="/ask" class="link-sub">Ask us</a>
-			<a href="/experts" class="link-sub">Research guides &amp; expert librarians</a>
+			<a href="/experts" class="link-sub">Guides &amp; librarians</a>
 			<a href="/scholarly" class="link-sub">Scholarly communications</a>
 			<a href="/references" class="link-sub">Citation &amp; writing software</a>
 			<a href="/research-support" class="link-sub">More research support options</a>

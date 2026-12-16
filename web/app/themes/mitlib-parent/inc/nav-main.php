@@ -107,7 +107,7 @@ namespace Mitlib\Parent;
 					<ul class="list-unbulleted">
 						<li><a href="/research-support">Research support home</a></li>
 						<li><a href="/ask">Ask us <span class="about">Email, chat, call, drop by</span></a></li>
-						<li><a href="/experts">Guides & librarians<span class="about">For every research interest</span></a></li>
+						<li><a href="/experts">Guides &amp; librarians<span class="about">For every research interest</span></a></li>
 						<li><a href="/authenticate">Authenticate to online resources <span class="about">Tips &amp; tricks</span></a></li>
 					</ul>
 				</div>
