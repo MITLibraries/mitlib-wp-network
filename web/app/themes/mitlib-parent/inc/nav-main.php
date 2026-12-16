@@ -114,7 +114,7 @@ namespace Mitlib\Parent;
 				<div class="col-2 flex-item">
 					<h3 class="heading-col">Publishing &amp; content management</h3>
 					<ul class="list-unbulleted">
-						<li><a href="/references">Citation &amp; writing tools <span class="about">Zotero, &amp; Overleaf</span></a></li>
+						<li><a href="/references">Citation &amp; writing tools <span class="about">Zotero &amp; Overleaf</span></a></li>
 						<li><a href="/citing">Citing sources <span class="about">Avoid plagiarism, format references, etc.</span></a></li>
 						<li><a href="/data-services">Data services <span class="about">GIS, data management, statistical support</span></a></li>
 						<li><a href="/scholarly">Scholarly communications <span class="about">Open access, copyright, &amp; publishing</span></a></li>
