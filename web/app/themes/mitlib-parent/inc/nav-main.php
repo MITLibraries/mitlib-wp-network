@@ -22,9 +22,9 @@ namespace Mitlib\Parent;
 					<h3 class="heading-col">Start here</h3>
 					<ul class="list-unbulleted">
 						<li><a href="/search">Search tools home</a></li>
-						<li><a href="/search-collections">Search Our Collections <span class="about">Books, articles, and more</span></a></li>
+						<li><a href="/search-collections">Articles, Books &amp; More</a></li>
 						<li><a href="/worldcat">WorldCat<span class="about">Books &amp; more worldwide</span></a></li>
-						<li><a href="https://libguides.mit.edu/az.php">Databases A-Z<span class="about">JSTOR, PubMed, Web of Science, etc.</span></a></li>
+						<li><a href="https://libguides.mit.edu/az.php">Research Databases<span class="about">JSTOR, PubMed, Web of Science, etc.</span></a></li>
 						<li><a href="/search-reserves">Course reserves</a></li>
 					</ul>
 				</div>
@@ -32,8 +32,8 @@ namespace Mitlib\Parent;
 					<h3 class="heading-col">Also try</h3>
 					<ul class="list-unbulleted">
 						<li><a href="/google-scholar-tips">Google Scholar for MIT <span class="about">Change settings to get better access</span></a></li>
-						<li><a href="/dspace">DSpace@MIT <span class="about">MIT research</span></a></li>
-						<li><a href="/dome">Dome <span class="about">MIT-digitized images, maps, etc.</span></a></li>
+						<li><a href="/dspace">MIT Open Scholarship<span class="about">MIT research</span></a></li>
+						<li><a href="/dome">Digital Collections<span class="about">MIT-digitized images, maps, etc.</span></a></li>
 						<li><a href="/site-search">Site search</a></li>
 					</ul>
 				</div>
@@ -81,7 +81,7 @@ namespace Mitlib\Parent;
 					<ul class="list-unbulleted">
 						<li><a href="/borrow">Borrow &amp; request home</a></li>
 						<li><a href="/accounts">Accounts overview <span class="about">Your Account, ILLiad, Aeon, etc.</span></a></li>
-						<li><a href="/search-collections">Search Our Collections <span class="about">Request items owned by MIT</span></a></li>
+						<li><a href="/search-collections">Articles, Books &amp; More</a></li>
 						<li><a href="/worldcat">WorldCat <span class="about">Request items not owned by MIT</span></a></li>
 						<li><a href="/illiad">ILLiad <span class="about">Track your Interlibrary Borrowing requests</span></a></li>
 						<li><a href="/suggest-purchase">Suggest a purchase</a></li>
@@ -107,7 +107,7 @@ namespace Mitlib\Parent;
 					<ul class="list-unbulleted">
 						<li><a href="/research-support">Research support home</a></li>
 						<li><a href="/ask">Ask us <span class="about">Email, chat, call, drop by</span></a></li>
-						<li><a href="/experts">Research guides &amp; expert librarians <span class="about">For every research interest</span></a></li>
+						<li><a href="/experts">Guides & librarians<span class="about">For every research interest</span></a></li>
 						<li><a href="/authenticate">Authenticate to online resources <span class="about">Tips &amp; tricks</span></a></li>
 					</ul>
 				</div>
